@@ -29,10 +29,10 @@ repositories {
 
 dependencies {
     implementation("org.slf4j:slf4j-api:2.0.20")
-    implementation("ch.qos.logback:logback-core:1.6.5")
-    implementation("ch.qos.logback:logback-classic:1.6.5")
+    implementation("ch.qos.logback:logback-core:1.6.10")
+    implementation("ch.qos.logback:logback-classic:1.6.10")
 
-    implementation("com.itextpdf:itextpdf:5.5.13.6")
+    implementation("com.itextpdf:itextpdf:5.5.13.7")
     implementation("com.jcraft:jsch:0.1.55")
     implementation("org.jfree:jfreechart:1.5.6")
 
@@ -61,11 +61,13 @@ tasks.withType<Test>().configureEach {
         ?.let { systemProperty("ksar.generateDateFormats", it) }
 }
 
-val writeVersion by tasks.registering {
-    val outDir = project.layout.buildDirectory.dir("generated/version")
+val writeVersion = tasks.register("writeVersion") {
+    val outDir = layout.buildDirectory.dir("generated/version")
     val versionText = version.toString()
+
     inputs.property("ksar.version", versionText)
     outputs.dir(outDir)
+
     doLast {
         outDir.get().apply {
             asFile.mkdirs()
